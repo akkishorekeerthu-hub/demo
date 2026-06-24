@@ -1,0 +1,215 @@
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    college: "",
+    workshop: "",
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.college ||
+      !formData.workshop
+    ) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    setSubmitted(true);
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      email: "",
+      college: "",
+      workshop: "",
+    });
+    setSubmitted(false);
+  };
+
+  return (
+    <div className="container">
+      <div className="card">
+        {!submitted ? (
+          <>
+            <h1>Workshop Registration</h1>
+
+            <form onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter Name"
+                value={formData.name}
+                onChange={handleChange}
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                value={formData.email}
+                onChange={handleChange}
+              />
+
+              <input
+                type="text"
+                name="college"
+                placeholder="Enter College Name"
+                value={formData.college}
+                onChange={handleChange}
+              />
+
+              <select
+                name="workshop"
+                value={formData.workshop}
+                onChange={handleChange}
+              >
+                <option value="">Select Workshop</option>
+                <option value="React JS">React JS</option>
+                <option value="Python">Python</option>
+                <option value="AI & ML">AI & ML</option>
+                <option value="Cyber Security">
+                  Cyber Security
+                </option>
+              </select>
+
+              <button type="submit">
+                Register
+              </button>
+            </form>
+          </>
+        ) : (
+          <div className="success">
+            <h2>Registration Successful 🎉</h2>
+
+            <p>
+              <strong>Name:</strong> {formData.name}
+            </p>
+
+            <p>
+              <strong>Email:</strong> {formData.email}
+            </p>
+
+            <p>
+              <strong>College:</strong> {formData.college}
+            </p>
+
+            <p>
+              <strong>Workshop:</strong> {formData.workshop}
+            </p>
+
+            <button onClick={resetForm}>
+              Register Another
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    #4facfe,
+    #00f2fe
+  );
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: white;
+  width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+h1,
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input,
+select {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #2196f3;
+}
+
+.success {
+  text-align: center;
+}
+
+.success p {
+  margin: 10px 0;
+  font-size: 17px;
+}
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./App.css";
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
